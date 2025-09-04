@@ -41,7 +41,7 @@ class SwimmingStrategy implements MovementStrategy {
 
 class Hero {
     private MovementStrategy movementStrategy;
-    private String name;
+    private final String name;
 
     public Hero(String name, MovementStrategy movementStrategy) {
         this.name = name;
