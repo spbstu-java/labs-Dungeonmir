@@ -62,7 +62,7 @@ public class lab01 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Hero hero = new Hero("Герой", new WalkingStrategy());
-
+        int choice;
         while (true) {
             System.out.println("\nВыберите способ перемещения героя:");
             System.out.println("1. Пешком");
@@ -73,7 +73,6 @@ public class lab01 {
             System.out.println("0. Выход");
             System.out.print("Ваш выбор: ");
 
-            int choice;
             try {
                 choice = scanner.nextInt();
             } catch (java.util.InputMismatchException exp){
