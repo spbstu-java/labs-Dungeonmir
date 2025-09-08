@@ -1,0 +1,63 @@
+import java.util.Scanner;
+
+public class lab01 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Hero hero = new Hero("Герой", new WalkingStrategy());
+        int choice;
+        while (true) {
+            System.out.println("\nВыберите способ перемещения героя:");
+            System.out.println("1. Пешком");
+            System.out.println("2. На лошади");
+            System.out.println("3. Полет");
+            System.out.println("4. Ползать");
+            System.out.println("5. Плыть");
+            System.out.println("0. Выход");
+            System.out.print("Ваш выбор: ");
+
+            try {
+                choice = scanner.nextInt();
+            } catch (java.util.InputMismatchException exp){
+                System.out.println("Неверный ввод: введите число от 0 до 5.");
+                scanner.nextLine();
+                continue;
+            }
+            scanner.nextLine();
+
+            if (choice == 0) {
+                System.out.println("Конец... The end.");
+                break;
+            }
+
+            switch (choice) {
+                case 1:
+                    hero.setMovementStrategy(new WalkingStrategy());
+                    break;
+                case 2:
+                    hero.setMovementStrategy(new HorseRidingStrategy());
+                    break;
+                case 3:
+                    hero.setMovementStrategy(new FlyingStrategy());
+                    break;
+                case 4:
+                    hero.setMovementStrategy(new CrawlingStrategy());
+                    break;
+                case 5:
+                    hero.setMovementStrategy(new SwimmingStrategy());
+                    break;
+                default:
+                    System.out.println("Неверный выбор, попробуйте снова.");
+                    continue;
+            }
+
+            System.out.print("Введите начальную точку пути: ");
+            String from = scanner.nextLine();
+            System.out.print("Введите конечную точку пути: ");
+            String to = scanner.nextLine();
+
+            hero.move(from, to);
+        }
+
+        scanner.close();
+    }
+}
