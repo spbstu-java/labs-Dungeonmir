@@ -73,7 +73,14 @@ public class lab01 {
             System.out.println("0. Выход");
             System.out.print("Ваш выбор: ");
 
-            int choice = scanner.nextInt();
+            int choice;
+            try {
+                choice = scanner.nextInt();
+            } catch (java.util.InputMismatchException exp){
+                System.out.println("Неверный ввод: введите число от 0 до 5.");
+                scanner.nextLine();
+                continue;
+            }
             scanner.nextLine();
 
             if (choice == 0) {
