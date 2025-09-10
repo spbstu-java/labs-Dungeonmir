@@ -24,7 +24,6 @@ public class Processor {
         System.out.println("Processor " + id + " validates data " + Arrays.toString(data));
     }
 
-    @Repeat(times = 1)
     private void reset(String var) {
         System.out.println("Processor " + id + " resets " + var + " to 0");
     }

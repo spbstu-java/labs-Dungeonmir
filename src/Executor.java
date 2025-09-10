@@ -1,13 +1,15 @@
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 
 public class Executor {
     public static void invokeAnnotatedMethods(Processor processor) {
         Class<?> cls = processor.getClass();
         for (Method method : cls.getDeclaredMethods()) {
-            if (method.isAnnotationPresent(Repeat.class)) {
+            if ((Modifier.isProtected(method.getModifiers()) || Modifier.isPrivate(method.getModifiers()))) {
+                boolean isAnnotated = method.isAnnotationPresent(Repeat.class);
                 Repeat repeat = method.getAnnotation(Repeat.class);
-                int times = repeat.times();
+                int times = isAnnotated ? repeat.times() : 1;
                 method.setAccessible(true);
 
                 Object[] args;
